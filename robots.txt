@@ -1,0 +1,13 @@
+# CalculaNómina.es
+User-agent: *
+Allow: /
+
+# Rastreador de anuncios de Google. Debe poder acceder a todo el sitio
+# para clasificar el contenido y servir anuncios relevantes.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://calculanomina.net/sitemap.xml

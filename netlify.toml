@@ -1,0 +1,43 @@
+# Configuración de despliegue de CalculaNómina.es en Netlify.
+# Sitio estático sin proceso de compilación: se publica la raíz tal cual.
+
+[build]
+  publish = "."
+  command = ""
+
+# --- URLs ---------------------------------------------------------------
+# "Pretty URLs" es un postprocesado de Netlify que redirige /pagina.html
+# a /pagina con un 301. Aquí resulta contraproducente: las etiquetas
+# <link rel="canonical">, las og:url y el sitemap.xml apuntan todas a la
+# forma con .html, de modo que cada URL de contenido redirigiría fuera de
+# su propia canónica. Para el rastreador de AdSense y para Googlebot eso
+# es una señal contradictoria. Lo desactivamos para que la URL servida
+# coincida exactamente con la declarada.
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = false
+
+# Netlify sirve 404.html automáticamente desde la raíz de publicación,
+# por lo que no hace falta ninguna regla de redirección para el error 404.
+
+# --- Cabeceras ----------------------------------------------------------
+# Sin CSP ni X-Frame-Options: ambas pueden impedir que se rendericen los
+# anuncios de AdSense o que las herramientas de revisión de Google carguen
+# el sitio.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Las fuentes llevan el nombre del archivo fijo y nunca cambian de
+# contenido; el resto de assets se deja con la revalidación por ETag que
+# aplica Netlify por defecto, para que una corrección en app.js se vea de
+# inmediato.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
