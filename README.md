@@ -55,6 +55,7 @@ assets/
 ads.txt        Autorización del vendedor para AdSense
 robots.txt     Permite Mediapartners-Google y AdsBot-Google
 sitemap.xml
+netlify.toml   Publicación en la raíz, pretty_urls desactivado, cabeceras
 ```
 
 No hay proceso de compilación: son archivos estáticos que se sirven tal cual. La
@@ -139,6 +140,28 @@ temporal) + 0,10 % formación profesional + 0,13 % MEI = **6,48 %** con contrato
 indefinido.
 
 ---
+
+## Despliegue (Netlify)
+
+`netlify.toml` publica la raíz del repositorio tal cual, sin compilación.
+
+Desactiva **pretty URLs**, el postprocesado que redirige `/pagina.html` a
+`/pagina` con un 301. Todas las canónicas, las `og:url` y el `sitemap.xml`
+apuntan a la forma con `.html`; con pretty URLs activo, cada URL de contenido
+redirigiría fuera de su propia canónica, que es justo la señal contradictoria
+que conviene evitar de cara al rastreador de AdSense.
+
+Si en algún momento prefieres URLs sin extensión, hay que cambiar las tres
+cosas a la vez: los enlaces internos, las canónicas y el sitemap. No basta con
+activar la opción en Netlify.
+
+Las cabeceras del archivo son deliberadamente conservadoras: **sin CSP y sin
+`X-Frame-Options`**, porque cualquiera de las dos puede impedir que se
+rendericen los anuncios o que las herramientas de revisión de Google carguen
+el sitio.
+
+`404.html` lo sirve Netlify automáticamente desde la raíz; no hace falta
+ninguna regla de redirección.
 
 ## Desarrollo local
 
