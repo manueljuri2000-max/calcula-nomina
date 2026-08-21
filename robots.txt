@@ -10,4 +10,4 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
-Sitemap: https://calculanomina.es/sitemap.xml
+Sitemap: https://calculanomina.net/sitemap.xml

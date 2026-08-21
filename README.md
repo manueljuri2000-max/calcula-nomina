@@ -20,10 +20,18 @@ ser rechazada.**
    grep -rn "COMPLETAR" *.html
    ```
 
-2. **Verificar el dominio y el correo.** Todo el sitio usa `https://calculanomina.es`
-   como URL canónica y `hola@calculanomina.net` como contacto. Son dos dominios
-   distintos: unifícalos. Si el dominio real es otro, hay que actualizar
-   `<link rel="canonical">`, las etiquetas `og:url`, `sitemap.xml` y `robots.txt`.
+2. **Decidir qué hacer con la marca `.es`.** El dominio que sirve el sitio es
+   `calculanomina.net` — así lo declara Netlify como `primarySiteUrl` del proyecto
+   `calculanominaes`. Todas las URLs técnicas (canónicas, `og:url`, `sitemap.xml`,
+   `robots.txt`) apuntan ya ahí. Lo que sigue diciendo `.es` es solo el **nombre de
+   marca visible**: el logotipo, los títulos y el pie. No es un fallo técnico y no
+   afecta al rastreo, pero un visitante (o un revisor de AdSense) ve un `.es` en la
+   cabecera y un `.net` en la barra de direcciones. Decide si registras el `.es` y lo
+   apuntas a Netlify, o si cambias la marca a `.net`.
+
+   Si algún día el dominio principal pasa a ser otro, hay que actualizar cuatro sitios:
+   `<link rel="canonical">`, `og:url`, `sitemap.xml` y la línea `Sitemap:` de
+   `robots.txt`.
 
 3. **Activar el mensaje de consentimiento del RGPD en AdSense.** Ver
    *Consentimiento* más abajo.
@@ -143,6 +151,7 @@ indefinido.
 
 ## Despliegue (Netlify)
 
+Proyecto `calculanominaes`, dominio principal **`https://calculanomina.net`**.
 `netlify.toml` publica la raíz del repositorio tal cual, sin compilación.
 
 Desactiva **pretty URLs**, el postprocesado que redirige `/pagina.html` a
